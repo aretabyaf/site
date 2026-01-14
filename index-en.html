@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>ARETHA</title>
+  <meta name="description" content="Real Estate Boutique and real estate asset management. Sales, leasing, property management, remodeling tracking, and VR tours."/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --navy-0:#070A14;
+      --navy-1:#0A0F22;
+      --ink:#ECF2FF;
+      --muted:#AAB6DD;
+      --gold:#D8B65C;
+      --gold2:#F2DC9E;
+
+      --max: 1400px;
+      --shadow-soft: 0 22px 70px rgba(0,0,0,.30);
+      --shadow-hero: 0 34px 110px rgba(0,0,0,.60);
+      --glass: linear-gradient(180deg, rgba(255,255,255,.040), rgba(255,255,255,.016));
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+
+    @keyframes pageIn{
+      from{opacity:0; transform: translateY(10px) scale(.99); filter: blur(2px);}
+      to{opacity:1; transform: translateY(0) scale(1); filter: blur(0);}
+    }
+
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 760px at 15% 0%, rgba(216,182,92,.11), transparent 60%),
+        radial-gradient(1000px 680px at 85% 10%, rgba(115,156,255,.12), transparent 55%),
+        linear-gradient(180deg, var(--navy-0), var(--navy-1) 46%, #060813);
+      overflow-x:hidden;
+      animation: pageIn 950ms ease forwards;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 30px}
+
+    .topbar{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(22px);background:linear-gradient(180deg,rgba(7,10,20,.55),rgba(7,10,20,.12));border-bottom:1px solid rgba(255,255,255,.04);}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:14px;}
+    .brand{display:flex; align-items:center; gap:12px; user-select:none;}
+    .brandLogo{width:120px;height:auto;object-fit:contain;transform:scale(1.35);transform-origin:left center;}
+
+    .menu{display:flex; gap: 14px; align-items:center;}
+    .menu a{
+      font-size: 13px;
+      color: rgba(236,242,255,.86);
+      padding: 10px 10px;
+      border-radius: 12px;
+      transition: .18s ease;
+    }
+    .menu a:hover{background: rgba(255,255,255,.035); color: var(--ink);}
+
+    .cta{
+      display:inline-flex; align-items:center; gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(216,182,92,.36);
+      background: linear-gradient(180deg, rgba(216,182,92,.14), rgba(255,255,255,.02));
+      box-shadow: 0 18px 55px rgba(0,0,0,.35);
+      transition: transform .18s ease, border-color .18s ease;
+      font-size: 13px;
+      white-space:nowrap;
+    }
+    .cta:hover{transform: translateY(-1px); border-color: rgba(242,220,158,.72)}
+    .dot{
+      width:8px; height:8px; border-radius: 99px;
+      background: radial-gradient(circle at 30% 30%, var(--gold2), var(--gold));
+      box-shadow: 0 0 0 6px rgba(216,182,92,.10);
+    }
+
+    header.hero{
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .heroSlide{
+      position:absolute; inset:0;
+      background-size: cover;
+      background-position:center;
+      filter: grayscale(1) contrast(1.06) brightness(.90);
+      transform: scale(1.045);
+      transition: opacity 1200ms ease, transform 2600ms ease;
+      opacity: 0;
+      z-index: 0;
+      will-change: opacity, transform;
+    }
+    .heroSlide.on{opacity: 1; transform: scale(1.12);}
+
+    .heroVignette{
+      position:absolute; inset:0;
+      z-index: 1;
+      background:
+        radial-gradient(1400px 860px at 15% 20%, rgba(216,182,92,.14), transparent 62%),
+        radial-gradient(1400px 860px at 85% 10%, rgba(115,156,255,.14), transparent 60%),
+        linear-gradient(180deg, rgba(7,10,20,.22), rgba(7,10,20,.94));
+    }
+    .heroFrame{
+      position:absolute; inset:0;
+      z-index: 2;
+      pointer-events:none;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+    }
+
+    .heroContent{
+      position: relative;
+      z-index: 3;
+      width: min(1180px, calc(100% - 56px));
+      text-align: center;
+      padding-top: 170px; /* offset for taller nav */
+    }
+
+    .heroLogo{
+      width: min(220px, 48vw);
+      height: auto;
+      margin: 0 auto 18px;
+      display:block;
+      filter: drop-shadow(0 26px 80px rgba(0,0,0,.65));
+    }
+
+    .kicker{
+      display:inline-flex; align-items:center; gap:12px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.11);
+      background: rgba(0,0,0,.16);
+      backdrop-filter: blur(12px);
+      font-size: 13px;
+      color: rgba(236,242,255,.90);
+      width: fit-content;
+      margin: 0 auto;
+      letter-spacing: .25px;
+    }
+    .kicker b{color: var(--gold2); font-weight:600}
+
+    .subtitle{
+      margin: 18px auto 0;
+      max-width: 82ch;
+      color: rgba(170,182,221,.96);
+      font-size: clamp(16px, 1.55vw, 20px);
+      line-height: 1.75;
+    }
+
+    .actions{
+      display:flex; gap: 14px; flex-wrap:wrap;
+      justify-content:center;
+      margin-top: 26px;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.16);
+      backdrop-filter: blur(12px);
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+      font-size: 14px;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(216,182,92,.26)}
+    .btn.primary{
+      border-color: rgba(216,182,92,.52);
+      background: linear-gradient(180deg, rgba(216,182,92,.18), rgba(0,0,0,.14));
+    }
+    .btn.primary:hover{border-color: rgba(242,220,158,.80)}
+
+    .heroStats{
+      margin: 34px auto 0;
+      width: min(1060px, 100%);
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .stat{
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(0,0,0,.12);
+      backdrop-filter: blur(14px);
+      padding: 16px 16px;
+      text-align:left;
+    }
+    .stat b{
+      display:block;
+      font-family:"Playfair Display",serif;
+      font-size: 24px;
+      letter-spacing:.2px;
+      color: var(--gold2);
+    }
+    .stat span{
+      display:block;
+      margin-top: 6px;
+      color: rgba(170,182,221,.95);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .scrollHint{
+      position:absolute;
+      left:50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 4;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap: 8px;
+      color: rgba(236,242,255,.70);
+      font-size: 12px;
+      letter-spacing: .35px;
+      user-select:none;
+    }
+    .mouse{
+      width: 22px; height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.14);
+      position: relative;
+      overflow:hidden;
+    }
+    .mouse:after{
+      content:"";
+      position:absolute;
+      left:50%; top: 8px;
+      width: 4px; height: 4px;
+      border-radius: 99px;
+      background: rgba(242,220,158,.85);
+      transform: translateX(-50%);
+      animation: wheel 1.4s infinite ease-in-out;
+    }
+    @keyframes wheel{
+      0%{opacity:.0; transform: translate(-50%, -2px);}
+      30%{opacity:1}
+      100%{opacity:0; transform: translate(-50%, 14px);}
+    }
+
+    section{padding: 86px 0; position: relative;}
+    .secHead{text-align:center; margin: 0 auto 28px; max-width: 980px;}
+    .secTitle{
+      margin:0;
+      font-family:"Playfair Display",serif;
+      font-size: 46px;
+      letter-spacing:.25px;
+    }
+    .secLead{
+      margin: 12px auto 0;
+      color: rgba(170,182,221,.95);
+      font-size: 15.5px;
+      line-height: 1.75;
+      max-width: 88ch;
+    }
+
+    .grid3{display:grid; grid-template-columns: repeat(3, 1fr); gap: 18px}
+    .grid2{display:grid; grid-template-columns: 1fr 1fr; gap: 18px}
+    .panel{
+      border-radius: 24px;
+      background: var(--glass);
+      box-shadow: var(--shadow-soft);
+      overflow:hidden;
+      position:relative;
+      border: 1px solid rgba(255,255,255,.05);
+    }
+    .tile{
+      border-radius: 24px;
+      background: rgba(0,0,0,.10);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-soft);
+      overflow:hidden;
+      position:relative;
+      border: 1px solid rgba(255,255,255,.04);
+    }
+    .tileBody{padding: 20px 20px 22px}
+    .meta{
+      display:flex; gap: 10px; align-items:center; justify-content:space-between;
+      color: rgba(170,182,221,.95);
+      font-size: 12px;
+      letter-spacing: .18px;
+    }
+    .tag{color: rgba(242,220,158,.92); font-weight: 600; letter-spacing: .25px;}
+    .tile h4{margin: 10px 0 7px; font-size: 14px; letter-spacing:.25px;}
+    .tile p{margin:0; color: rgba(170,182,221,.95); font-size: 13.7px; line-height: 1.75;}
+
+    .thumb{
+      height: 260px;
+      background-size: cover;
+      background-position: center;
+      filter: grayscale(1) contrast(1.06) brightness(.92);
+      transition: filter 750ms ease, transform 1300ms ease;
+      transform: scale(1.04);
+    }
+    .tile:hover .thumb{filter: grayscale(.12) contrast(1.02) brightness(.98);transform: scale(1.09);}
+
+    .split{display:grid;grid-template-columns: 1.05fr .95fr;gap: 18px;align-items: stretch;}
+    .signatureImage{min-height: 520px;background-size: cover;background-position:center;filter: grayscale(1) contrast(1.05) brightness(.90);transform: scale(1.03);}
+    .signatureOverlay{position:absolute; inset:0;background:radial-gradient(900px 520px at 15% 10%, rgba(216,182,92,.16), transparent 58%),linear-gradient(90deg, rgba(7,10,20,.86), rgba(7,10,20,.28));pointer-events:none;}
+    .signatureText{padding: 26px 26px 28px;}
+    .signatureKicker{display:inline-flex; align-items:center; gap:10px;padding: 10px 14px;border-radius: 999px;background: rgba(0,0,0,.16);border: 1px solid rgba(255,255,255,.07);color: rgba(236,242,255,.86);font-size: 12.5px;letter-spacing: .35px;}
+    .signatureKicker i{width: 7px; height: 7px; border-radius: 99px;background: radial-gradient(circle at 30% 30%, var(--gold2), var(--gold));box-shadow: 0 0 0 7px rgba(216,182,92,.10);display:inline-block;}
+    .signatureText h3{margin: 18px 0 10px;font-family:"Playfair Display",serif;font-size: 40px;letter-spacing:.25px;line-height: 1.05;}
+    .signatureText p{margin: 0;color: rgba(170,182,221,.95);font-size: 14.3px;line-height: 1.85;max-width: 80ch;}
+    .signatureList{margin: 18px 0 0;display:grid;grid-template-columns: 1fr 1fr;gap: 10px 14px;}
+    .sigItem{padding: 12px 12px;border-radius: 18px;background: rgba(0,0,0,.12);border: 1px solid rgba(255,255,255,.04);color: rgba(236,242,255,.88);font-size: 13px;line-height: 1.55;}
+    .sigItem b{color: rgba(242,220,158,.92); font-weight:600;}
+
+    .imageDivider{height: 360px;position: relative;overflow:hidden;background-size: cover;background-position:center;filter: grayscale(1) contrast(1.05) brightness(.88);}
+    .imageDivider:after{content:"";position:absolute; inset:0;background:radial-gradient(1000px 420px at 15% 0%, rgba(216,182,92,.18), transparent 55%),linear-gradient(180deg, rgba(7,10,20,.18), rgba(7,10,20,.94));}
+    .dividerCenter{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;text-align:center;padding: 0 26px;}
+    .dividerCenter h3{font-family:"Playfair Display",serif;font-size: clamp(28px, 3.2vw, 44px);letter-spacing:.25px;margin:0;text-shadow: var(--shadow-hero);}
+    .dividerCenter p{margin: 10px auto 0;max-width: 88ch;color: rgba(170,182,221,.95);font-size: 14.2px;line-height: 1.8;}
+
+    .socialRow{display:flex;flex-wrap:wrap;gap: 12px;align-items:center;justify-content:center;margin-top: 16px;}
+    .socialBtn{display:inline-flex;align-items:center;gap: 10px;padding: 12px 14px;border-radius: 16px;border: 1px solid rgba(255,255,255,.06);background: rgba(0,0,0,.12);backdrop-filter: blur(14px);box-shadow: var(--shadow-soft);transition: transform .22s ease, border-color .22s ease, background .22s ease;}
+    .socialBtn:hover{transform: translateY(-2px);border-color: rgba(216,182,92,.24);background: rgba(0,0,0,.14);}
+    .socialIcon{width: 18px; height: 18px; display:inline-block;}
+    .socialIcon svg{width:18px; height:18px;stroke: rgba(242,220,158,.92);fill: none;stroke-width: 1.75;stroke-linecap: round;stroke-linejoin: round;}
+    .socialText{font-size: 13px; color: rgba(236,242,255,.92); letter-spacing: .15px;}
+    .socialSub{margin: 14px auto 0;color: rgba(170,182,221,.95);font-size: 13.8px;line-height: 1.8;max-width: 92ch;text-align:center;}
+
+    .sectionFade{opacity: 0;transform: translateY(18px);transition: opacity 980ms ease, transform 1080ms ease;will-change: opacity, transform;}
+    .sectionFade.in{opacity: 1; transform: translateY(0);}
+    .reveal{opacity:0;transform: translateY(16px);transition: opacity 980ms ease, transform 1020ms ease;transition-delay: var(--d, 0ms);will-change: opacity, transform;}
+    .reveal.show{opacity:1; transform: translateY(0);}
+
+    footer{padding: 52px 0 34px;background:radial-gradient(1100px 560px at 20% 0%, rgba(216,182,92,.11), transparent 55%),linear-gradient(180deg, rgba(255,255,255,.02), rgba(0,0,0,.14));border-top: 1px solid rgba(255,255,255,.05);}
+    .footGrid{display:grid;grid-template-columns: 1.2fr .9fr .9fr;gap: 22px;align-items:start;}
+    .footBrand{display:flex; align-items:center; gap:12px;}
+    .footLogo{width:38px; height:38px;object-fit:contain;border-radius: 14px;filter: drop-shadow(0 14px 34px rgba(0,0,0,.45));}
+    .footCopy{margin: 12px 0 0;color: rgba(170,182,221,.95);font-size: 13.8px;line-height: 1.85;max-width: 72ch;}
+    .footCol h5{margin:0 0 10px;font-size: 12px;letter-spacing: .55px;color: rgba(242,220,158,.90);text-transform: uppercase;}
+    .footLinks{display:flex; flex-direction:column; gap: 10px;color: rgba(236,242,255,.82);font-size: 13px;}
+    .footLinks a:hover{color: rgba(242,220,158,.92)}
+    .footBar{margin-top: 24px;padding-top: 16px;border-top: 1px solid rgba(255,255,255,.05);display:flex; justify-content:space-between; align-items:center;flex-wrap:wrap; gap: 10px;color: rgba(170,182,221,.92);font-size: 12.5px;}
+
+    @media (prefers-reduced-motion: reduce){
+      body{animation:none !important;}
+      .heroSlide, .reveal, .sectionFade, .btn, .cta, .socialBtn {transition: none !important; animation:none !important;}
+      .scrollHint{display:none}
+    }
+    @media (max-width: 1100px){
+      .menu{display:none}
+      .heroStats{grid-template-columns: 1fr}
+      .grid3{grid-template-columns: 1fr}
+      .grid2{grid-template-columns: 1fr}
+      .split{grid-template-columns: 1fr}
+      .signatureImage{min-height: 360px}
+      .footGrid{grid-template-columns: 1fr}
+      section{padding: 66px 0}
+      .thumb{height: 230px}
+      .secTitle{font-size: 42px}
+      .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:14px;}
+      .brandLogo{width:120px;height:auto;object-fit:contain;transform:scale(1.35);transform-origin:left center;}
+      .heroContent{padding-top: 150px;}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand">
+          <img class="brandLogo" src="logoa.png" alt="Logo">
+        </div>
+
+        <nav class="menu" aria-label="Sections">
+          <a href="#signature">Signature</a>
+          <a href="#services">Services</a>
+          <a href="#assets">Real Estate Assets</a>
+          <a href="#boutique">Boutique</a>
+          <a href="#social">Social</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <a class="cta" href="#contact">
+          <span class="dot" aria-hidden="true"></span>
+          Private Inquiry
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero" id="top">
+    <div id="heroSlideA" class="heroSlide"></div>
+    <div id="heroSlideB" class="heroSlide"></div>
+    <div class="heroVignette" aria-hidden="true"></div>
+    <div class="heroFrame" aria-hidden="true"></div>
+
+    <div class="heroContent">
+      <img class="heroLogo" src="logoa.png" alt="Logo">
+
+      <div class="kicker">
+        <span>Real Estate Boutique</span> <b>·</b> <span>Real Estate Assets</span> <b>·</b> <span>VR Tours</span>
+      </div>
+
+      <p class="subtitle">
+        We operate properties as strategic assets: premium sales and leasing, property management, remodeling oversight, and VR tours to accelerate decisions.
+      </p>
+
+      <div class="actions">
+        <a class="btn primary" href="#contact">Schedule a call →</a>
+        <a class="btn" href="#signature">View Signature</a>
+        <a class="btn" href="#services">Explore services</a>
+      </div>
+
+      <div class="heroStats" aria-label="Highlights">
+        <div class="stat">
+          <b>Boutique</b>
+          <span>Premium, discreet experience at every stage</span>
+        </div>
+        <div class="stat">
+          <b>Real Estate Assets</b>
+          <span>Leasing, maintenance, and reporting with discipline</span>
+        </div>
+        <div class="stat">
+          <b>Technology</b>
+          <span>VR tours + evidence tracking for remodels</span>
+        </div>
+      </div>
+    </div>
+
+    
+  </header>
+
+  <main>
+    <section id="signature" class="sectionFade">
+      <div class="wrap">
+        <div class="secHead">
+          <h3 class="secTitle">Signature Listings</h3>
+          <p class="secLead">
+            Premium property selection. Editorial presentation, private showings, and discreet communication.
+          </p>
+        </div>
+
+        <div class="split">
+          <div class="panel reveal" data-stagger style="position:relative; overflow:hidden;">
+            <div class="signatureImage" style="background-image:url('https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=2200&q=80');"></div>
+            <div class="signatureOverlay"></div>
+          </div>
+
+          <div class="panel reveal" data-stagger>
+            <div class="signatureText">
+              <div class="signatureKicker"><i></i><span>Private · Premium · Precise</span></div>
+              <h3>Real Estate Assets presented the right way.</h3>
+              <p>
+                Boutique aesthetics with real operations: qualified prospects, controlled showings,
+                clear follow-up, and an asset mindset for owners and investors.
+              </p>
+
+              <div class="signatureList">
+                <div class="sigItem"><b>Residential</b><br/>Select homes and apartments</div>
+                <div class="sigItem"><b>Offices</b><br/>Sales & leasing performance focus</div>
+                <div class="sigItem"><b>Investment</b><br/>Operational visibility</div>
+                <div class="sigItem"><b>VR Tours</b><br/>Faster decisions</div>
+              </div>
+
+              <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; justify-content:flex-start;">
+                <a class="btn primary" href="#assets">View assets →</a>
+                <a class="btn" href="#contact">Request portfolio</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="imageDivider" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=80');">
+      <div class="dividerCenter">
+        <div>
+          <h3>Sales & leasing with real operations behind it.</h3>
+          <p>Premium aesthetics, clear process, and technology for tours and control.</p>
+        </div>
+      </div>
+    </div>
+
+    <section id="services" class="sectionFade">
+      <div class="wrap">
+        <div class="secHead">
+          <h3 class="secTitle">Services</h3>
+          <p class="secLead">
+            Homes, apartments, and offices—operated as assets. Remodeling tracking with evidence, plus VR tours for smarter decisions.
+          </p>
+        </div>
+
+        <div class="grid3">
+          <div class="tile reveal" data-stagger><div class="tileBody">
+            <div class="meta"><span>Real Estate</span><span class="tag">Sales</span></div>
+            <h4>Asset sales</h4>
+            <p>Premium presentation, qualified prospects, private showings, and follow-up.</p>
+          </div></div>
+
+          <div class="tile reveal" data-stagger><div class="tileBody">
+            <div class="meta"><span>Real Estate</span><span class="tag">Leasing</span></div>
+            <h4>Asset leasing</h4>
+            <p>Tenant selection, payments control, incident handling, and maintenance discipline.</p>
+          </div></div>
+
+          <div class="tile reveal" data-stagger><div class="tileBody">
+            <div class="meta"><span>Real Estate Assets</span><span class="tag">Management</span></div>
+            <h4>Property management</h4>
+            <p>Leases, expenses, vendors, and reporting designed for clarity and control.</p>
+          </div></div>
+
+          <div class="tile reveal" data-stagger><div class="tileBody">
+            <div class="meta"><span>Remodeling</span><span class="tag">Tracking</span></div>
+            <h4>Remodeling oversight</h4>
+            <p>Milestones, vendor coordination, evidence by stage, and progress control.</p>
+          </div></div>
+
+          <div class="tile reveal" data-stagger><div class="tileBody">
+            <div class="meta"><span>Technology</span><span class="tag">VR Tours</span></div>
+            <h4>VR tours</h4>
+            <p>Immersive tours that reduce friction, improve conversion, and speed decisions.</p>
+          </div></div>
+
+          <div class="tile reveal" data-stagger><div class="tileBody">
+            <div class="meta"><span>Investment</span><span class="tag">Reports</span></div>
+            <h4>Investor reporting</h4>
+            <p>Monthly snapshot: income, expenses, incidents, maintenance, recommendations.</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="imageDivider" style="background-image:url('https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=2400&q=80');">
+      <div class="dividerCenter">
+        <div>
+          <h3>Clear process. Premium aesthetics. Technology.</h3>
+          <p>From presentation to execution: real estate operated as assets—not just listings.</p>
+        </div>
+      </div>
+    </div>
+
+    <section id="assets" class="sectionFade">
+      <div class="wrap">
+        <div class="secHead">
+          <h3 class="secTitle">Featured assets</h3>
+          <p class="secLead">Selective portfolio. Editorial presentation. Premium experience.</p>
+        </div>
+
+        <div class="grid3">
+          <article class="tile reveal" data-stagger>
+            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1800&q=80');"></div>
+            <div class="tileBody">
+              <div class="meta"><span>Residential</span><span class="tag">Request</span></div>
+              <h4>Contemporary home · Prime area</h4>
+              <p>Private showings, qualified prospects, discreet follow-up.</p>
+            </div>
+          </article>
+
+          <article class="tile reveal" data-stagger>
+            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=1800&q=80');"></div>
+            <div class="tileBody">
+              <div class="meta"><span>Investment</span><span class="tag">Request</span></div>
+              <h4>Apartment · High demand</h4>
+              <p>Operational visibility designed for performance.</p>
+            </div>
+          </article>
+
+          <article class="tile reveal" data-stagger>
+            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80');"></div>
+            <div class="tileBody">
+              <div class="meta"><span>Offices</span><span class="tag">Request</span></div>
+              <h4>Office · Sales/Leasing</h4>
+              <p>Premium presentation, clear process, precise follow-up.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="boutique" class="sectionFade">
+      <div class="wrap">
+        <div class="secHead">
+          <h3 class="secTitle">Boutique</h3>
+          <p class="secLead">
+            A boutique real estate firm with an asset mindset—discretion, premium presentation, and real operations from showing to closing.
+          </p>
+        </div>
+
+        <div class="grid2">
+          <div class="panel reveal" data-stagger><div class="tileBody">
+            <div class="meta"><span>Approach</span><span class="tag">Boutique</span></div>
+            <h4>Less noise. More control.</h4>
+            <p>Qualified prospects, controlled showings, clear follow-up, and operational discipline for long-term asset strength.</p>
+          </div></div>
+
+          <div class="panel reveal" data-stagger><div class="tileBody">
+            <div class="meta"><span>Technology</span><span class="tag">VR + Evidence</span></div>
+            <h4>Faster decisions, cleaner execution.</h4>
+            <p>VR tours to accelerate conversions and evidence tracking for remodeling work.</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="social" class="sectionFade">
+      <div class="wrap">
+        <div class="secHead">
+          <h3 class="secTitle">Social</h3>
+          <p class="secLead">Connect through your preferred channel.</p>
+        </div>
+
+        <div class="panel reveal" data-stagger>
+          <div class="tileBody" style="text-align:center;">
+            <div class="socialRow">
+              <a class="socialBtn" href="#" target="_blank" rel="noopener">
+                <span class="socialIcon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="6.5" y="6.5" width="11" height="11" rx="3"></rect>
+                    <path d="M9.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"></path>
+                    <path d="M16.6 7.4h.01"></path>
+                  </svg>
+                </span>
+                <span class="socialText">Instagram</span>
+              </a>
+
+              <a class="socialBtn" href="#" target="_blank" rel="noopener">
+                <span class="socialIcon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M14 9h2V6h-2c-2 0-3.5 1.5-3.5 3.5V12H8v3h2.5v6H14v-6h2.2l.3-3H14V10c0-.6.4-1 1-1z"></path>
+                  </svg>
+                </span>
+                <span class="socialText">Facebook</span>
+              </a>
+
+              <a class="socialBtn" href="#" target="_blank" rel="noopener">
+                <span class="socialIcon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M7 7h.01"></path>
+                    <path d="M6 9v12"></path>
+                    <path d="M10 21V10"></path>
+                    <path d="M10 14c.8-2 2.3-3 4.2-3c2.4 0 3.8 1.6 3.8 4.6V21"></path>
+                  </svg>
+                </span>
+                <span class="socialText">LinkedIn</span>
+              </a>
+
+              <a class="socialBtn" href="#" target="_blank" rel="noopener">
+                <span class="socialIcon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M20 12a8 8 0 0 1-12.9 6.3L4 19l.7-3.1A8 8 0 1 1 20 12z"></path>
+                    <path d="M9.2 10.3c.2-.5.4-.5.6-.5h.5c.1 0 .3 0 .4.2l.7 1.7c.1.2.1.4 0 .6l-.3.5c-.1.2-.1.4 0 .5c.3.6 1 1.5 2.2 2c.2.1.4.1.5 0l.6-.3c.2-.1.4-.1.6 0l1.5.7c.2.1.3.3.3.4v.7c0 .2-.1.4-.3.5c-.6.4-1.9.7-3.6.1c-2.4-.9-4.4-3.6-4.6-5.2c-.1-.8.1-1.3.3-1.8z"></path>
+                  </svg>
+                </span>
+                <span class="socialText">WhatsApp</span>
+              </a>
+            </div>
+
+            <p class="socialSub">Private service by request. Dedicated attention for owners and investors.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="sectionFade">
+      <div class="wrap">
+        <div class="secHead">
+          <h3 class="secTitle">Contact</h3>
+          <p class="secLead">Private service by request. Prompt response.</p>
+        </div>
+
+        <div class="grid2">
+          <div class="panel reveal" data-stagger><div class="tileBody">
+            <div class="meta"><span>Schedule</span><span class="tag">Private</span></div>
+            <h4>Schedule a call</h4>
+            <p>A short call to understand your asset, goals, and the required level of operation.</p>
+            <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(216,182,92,.34),rgba(255,255,255,.05),transparent);margin:18px 0;"></div>
+            <a class="btn primary" href="#">Schedule →</a>
+          </div></div>
+
+          <div class="panel reveal" data-stagger><div class="tileBody">
+            <div class="meta"><span>Direct</span><span class="tag">WhatsApp</span></div>
+            <h4>Private message</h4>
+            <p>Direct contact for owners and investors.</p>
+            <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(216,182,92,.34),rgba(255,255,255,.05),transparent);margin:18px 0;"></div>
+            <a class="btn" href="#" target="_blank" rel="noopener">Open WhatsApp</a>
+          </div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footGrid">
+        <div>
+          <div class="footBrand">
+            <img class="footLogo" src="logoa.png" alt="Logo">
+            <div style="color:rgba(170,182,221,.92); font-size:12.5px; letter-spacing:.25px;">
+              Real Estate Boutique · Real Estate Assets · VR
+            </div>
+          </div>
+          <p class="footCopy">
+            Sales, leasing, property management, and remodeling oversight—plus VR tours and a clear process to operate real estate as assets.
+          </p>
+        </div>
+
+        <div class="footCol">
+          <h5>Sections</h5>
+          <div class="footLinks">
+            <a href="#signature">Signature Listings</a>
+            <a href="#services">Services</a>
+            <a href="#assets">Featured assets</a>
+            <a href="#boutique">Boutique</a>
+            <a href="#social">Social</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+
+        <div class="footCol">
+          <h5>Language</h5>
+          <div class="footLinks">
+            <a href="index-es.html">Español</a>
+            <a href="index.html">Language selector</a>
+            <a href="#top">Back to top</a>
+          </div>
+          <div style="margin-top:12px; color: rgba(170,182,221,.92); font-size: 12.5px; line-height:1.85;">
+            Private service · Prompt response · Asset mindset
+          </div>
+        </div>
+      </div>
+
+      <div class="footBar">
+        <div>© <span id="year"></span>. All rights reserved.</div>
+        <div style="color:rgba(242,220,158,.78); letter-spacing:.25px;">Luxury Real Estate Operations</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const sections = document.querySelectorAll(".sectionFade");
+    const sectionIO = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add("in");
+        const kids = e.target.querySelectorAll("[data-stagger]");
+        kids.forEach((el, i) => {
+          el.style.setProperty("--d", `${i * 140}ms`);
+          el.classList.add("show");
+        });
+      }
+    }, { threshold: 0.14 });
+    sections.forEach(s => sectionIO.observe(s));
+
+    const HERO_IMAGES = [
+      "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=2400&q=80",
+      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=2400&q=80",
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=80",
+      "https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&fit=crop&w=2400&q=80",
+      "https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=2400&q=80",
+      "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=2400&q=80"
+    ];
+
+    const slideA = document.getElementById("heroSlideA");
+    const slideB = document.getElementById("heroSlideB");
+    HERO_IMAGES.forEach(src => { const i = new Image(); i.src = src; });
+
+    let idx = 0;
+    let showingA = true;
+    slideA.style.backgroundImage = `url('${HERO_IMAGES[0]}')`;
+    slideA.classList.add("on");
+
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const DISPLAY_MS = 4200;
+
+    function nextSlide(){
+      idx = (idx + 1) % HERO_IMAGES.length;
+      const incoming = showingA ? slideB : slideA;
+      const outgoing = showingA ? slideA : slideB;
+      incoming.style.backgroundImage = `url('${HERO_IMAGES[idx]}')`;
+      incoming.classList.add("on");
+      outgoing.classList.remove("on");
+      showingA = !showingA;
+    }
+
+    if (!prefersReduced){ setInterval(nextSlide, DISPLAY_MS); }
+  </script>
+</body>
+</html>

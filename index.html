@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARETHA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#070b18;
+  --gold:#d8b65c;
+  --gold-soft:#f2dc9e;
+  --text:#f3f6ff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--navy);font-family:Inter,sans-serif;color:var(--text);}
+body{display:flex;align-items:center;justify-content:center;overflow:hidden;}
+
+.bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=80');background-size:cover;background-position:center;filter:brightness(.35) contrast(1.05);animation:zoom 18s ease-in-out infinite alternate;}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+.overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,24,.55),rgba(7,11,24,.95));}
+
+/* entrada suave */
+@keyframes pageIn{from{opacity:0;transform:translateY(10px) scale(.99);filter:blur(2px);}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0);}}
+.center{position:relative;z-index:2;text-align:center;padding:24px;animation:pageIn 1100ms ease forwards;}
+.logo{width:min(340px,72vw);margin-bottom:30px;filter:drop-shadow(0 26px 90px rgba(0,0,0,.8));}
+.langs{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;}
+.langs a{min-width:160px;padding:16px 26px;border-radius:40px;border:1px solid rgba(216,182,92,.55);color:var(--gold);font-size:14px;letter-spacing:.18em;text-transform:uppercase;transition:.35s ease;backdrop-filter:blur(6px);}
+.langs a:hover{background:rgba(216,182,92,.12);border-color:var(--gold-soft);transform:translateY(-2px);}
+</style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="overlay"></div>
+
+  <div class="center">
+    <img src="logoa.png" alt="Logo" class="logo">
+    <div class="langs">
+      <a href="index-en.html">English</a>
+      <a href="index-es.html">Español</a>
+    </div>
+  </div>
+</body>
+</html>
